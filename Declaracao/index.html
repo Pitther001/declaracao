@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nossa História 💜</title>
+<style>
+    :root{
+    --bg:#1b0b2a;
+    --card:#2a1538;
+    --accent:#8b5cf6;
+    --text:#f3eefc;
+    }
+    *{box-sizing:border-box}
+    body{
+        margin:0;
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background:linear-gradient(180deg, #0f0712 0%, #2b1030 60%);
+        color:var(--text);
+        padding:24px;
+    }
+    .card{
+        width:100%;
+        max-width:920px;
+        background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+        border-radius:18px;
+        box-shadow:0 8px 30px rgba(0,0,0,0.5);
+        padding:28px;
+        display:grid;
+        grid-template-columns: 1fr 360px;
+        gap:20px;
+        align-items:center;
+        border:1px solid rgba(255,255,255,0.03);
+    }
+    @media (max-width:880px){
+        .card{grid-template-columns:1fr; padding:20px}
+    }
+    .left{
+        padding:8px 12px;
+    }
+    h1{
+        margin:0 0 10px 0;
+        font-size:28px;
+        letter-spacing:0.2px;
+    }
+    p.lead{
+        margin:0 0 18px 0;
+        opacity:0.95;
+        line-height:1.5;
+    }
+    .counter{
+        background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        border-radius:12px;
+        padding:14px;
+        display:flex;
+        align-items:center;
+        gap:16px;
+        border:1px solid rgba(255,255,255,0.03);
+        margin-bottom:18px;
+    }
+    .seconds{
+        font-weight:700;
+        font-size:20px;
+        background:linear-gradient(90deg, rgba(139,92,246,0.12), rgba(139,92,246,0.05));
+        padding:10px 14px;
+        border-radius:10px;
+        min-width:170px;
+        text-align:center;
+    }
+    .meta{
+        font-size:13px;
+        opacity:0.9;
+    }
+    .btn{
+        display:inline-block;
+        background:linear-gradient(90deg,var(--accent), #6d28d9);
+        color:white;
+        padding:12px 18px;
+        border-radius:10px;
+        border:0;
+        cursor:pointer;
+        font-weight:600;
+        box-shadow:0 6px 18px rgba(139,92,246,0.18);
+        transition:transform .15s ease, box-shadow .15s ease, opacity .12s;
+    }
+    .btn:active{transform:translateY(1px)}
+    .right{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:12px;
+    }
+    .photo-frame{
+        width:100%;
+        max-width:320px;
+        aspect-ratio:4/3;
+        background:linear-gradient(180deg,#10051a, #2a1538);
+        border-radius:14px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+        border:1px solid rgba(255,255,255,0.04);
+        position:relative;
+    }
+    .photo-frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform:scale(1.02);
+      transition:transform .8s cubic-bezier(.2,.9,.3,1), opacity .6s;
+      opacity:0;
+    }
+    .photo-frame.show img{ opacity:1; transform:scale(1); }
+    .phrase{
+      text-align:center;
+      padding:8px 12px;
+      font-size:16px;
+      opacity:0;
+      transform:translateY(8px);
+      transition:opacity .5s, transform .5s;
+    }
+    .phrase.show{ opacity:1; transform:translateY(0); }
+    .small{
+      font-size:12px;
+      opacity:0.85;
+    }
+    footer.credit{
+    margin-top:14px;
+    font-size:12px;
+    opacity:0.7;
+    }
+    .heart{
+    display:inline-block;
+    font-size:20px;
+    margin-left:8px;
+    transform:translateY(2px);
+    color:#ff7bc1;
+    }
+</style>
+</head>
+<body>
+<main class="card" role="main" aria-labelledby="title">
+    <section class="left">
+    <h1 id="title">Para nós — cada segundo vale ouro 💜</h1>
+    <p class="lead">Desde o dia que começamos nossa história eu conto cada segundo ao seu lado.</p>
+
+    <div class="counter" aria-live="polite">
+        <div>
+        <div class="meta">Segundos desde <strong>23 de maio de 2022</strong>:</div>
+        <div class="seconds" id="secondsCount" title="Segundos desde 23/05/2022">—</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+        <div class="meta small">Atualizado em tempo real</div>
+        <div class="meta small" id="lastUpdate">—</div>
+        </div>
+    </div>
+
+      <button class="btn" id="revealBtn" aria-controls="surprisePanel">Mostrar surpresa</button>
+
+      <div class="phrase" id="surprisePanel" role="region" aria-hidden="true" aria-live="polite" style="margin-top:16px;">
+        <!-- frase aparece aqui -->
+      </div>
+
+      <footer class="credit">Feito com carinho • <span class="heart">❤</span></footer>
+    </section>
+
+    <aside class="right" aria-hidden="false">
+      <div class="photo-frame" id="photoFrame" aria-hidden="true">
+        <!-- substitua 'sua-foto.jpg' pelo arquivo da foto de vocês -->
+        <img id="couplePhoto" src="src/nos.jpg" alt="Foto nossa">
+      </div>
+      <div class="small">Clique em "Mostrar surpresa" para revelar a frase e a foto.</div>
+    </aside>
+  </main>
+
+  <script>
+    // CONFIGURAÇÕES: altere a frase abaixo e o caminho da imagem (sua-foto.jpg)
+    const frase = "TE AMO MIL MILHÕES.";
+    // data inicial: 23 de maio de 2022 (meses em JS: 0 = janeiro, 4 = maio)
+    const inicio = new Date(2022, 4, 23, 0, 0, 0);
+
+    // elementos
+    const secEl = document.getElementById('secondsCount');
+    const lastUp = document.getElementById('lastUpdate');
+    const phraseEl = document.getElementById('surprisePanel');
+    const btn = document.getElementById('revealBtn');
+    const photoFrame = document.getElementById('photoFrame');
+    const photo = document.getElementById('couplePhoto');
+
+    // função que formata número grande com separador de milhares
+    function formatNumber(n){
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    // atualiza contador de segundos
+    function updateSeconds(){
+      const now = new Date();
+      const diffMs = now - inicio;
+      const seconds = Math.floor(diffMs / 1000);
+      secEl.textContent = formatNumber(seconds) + " s";
+      lastUp.textContent = now.toLocaleString();
+    }
+
+    // atualiza a cada 1 segundo
+    updateSeconds();
+    setInterval(updateSeconds, 1000);
+
+    // ação do botão: revela a frase e a foto com animação suave
+    let revealed = false;
+    btn.addEventListener('click', () => {
+      if(!revealed){
+        // coloca o texto
+        phraseEl.textContent = frase;
+        // acessibilidade
+        phraseEl.setAttribute('aria-hidden','false');
+        // animação: adicionar classe show
+        setTimeout(()=> phraseEl.classList.add('show'), 20);
+        photoFrame.classList.add('show');
+        // foco para a frase (útil para leitores de tela)
+        phraseEl.setAttribute('tabindex','-1');
+        phraseEl.focus({preventScroll:true});
+        btn.textContent = "Ocultar surpresa";
+        revealed = true;
+        } else {
+        // oculta
+        phraseEl.classList.remove('show');
+        photoFrame.classList.remove('show');
+        setTimeout(()=>{
+            phraseEl.textContent = "";
+            phraseEl.setAttribute('aria-hidden','true');
+        }, 350);
+        btn.textContent = "Mostrar surpresa";
+        revealed = false;
+        }
+    });
+
+    // DICA: Se a imagem não carregar, coloque uma pequena borda discreta
+    photo.addEventListener('error', () => {
+        photoFrame.style.background = "linear-gradient(90deg,#3a2740,#231028)";
+        photoFrame.innerHTML = "<div style='padding:16px;text-align:center;color:rgba(255,255,255,0.7)'>Coloque aqui a foto 'sua-foto.jpg' na mesma pasta deste arquivo.</div>";
+    });
+    </script>
+</body>
+</html>
